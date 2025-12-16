@@ -1,0 +1,266 @@
+package application;
+
+import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.util.Duration;
+import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+
+import java.io.IOException;
+import java.util.*;
+
+public class controller {
+    @FXML
+    private Button btn0;
+    @FXML
+    private Button btn1;
+    @FXML
+    private Button btn2;
+    @FXML
+    private Button btn3;
+    @FXML
+    private Button btn4;
+    @FXML
+    private Button btn5;
+    @FXML
+    private Button btn6;
+    @FXML
+    private Button btn7;
+    @FXML
+    private Button btn8;
+    @FXML
+    private Button btn9;
+    @FXML
+    private Button btn10;
+    @FXML
+    private Button btn11;
+    @FXML
+    private Label clickCounter;
+    @FXML
+    private PostGame postGameController;
+        
+    private String[] imagePaths = {
+            "application/images/img.png",
+            "application/images/tiles/img1.png",
+            "application/images/tiles/img2.png",
+            "application/images/tiles/img3.png",
+            "application/images/tiles/img4.png",
+            "application/images/tiles/img5.png",
+            "application/images/tiles/img6.png"
+    };
+
+    private Map<Button, String> buttonImages = new HashMap<>();
+    private Map<Button, Integer> clickCount = new HashMap<>();
+    private PauseTransition pauseTransition;
+    private Queue<Button> clickQueue = new LinkedList<>();
+
+
+    public void initialize() {
+        assignRandomImage();
+
+        showRandomImages();
+
+        pauseTransition = new PauseTransition(Duration.seconds(2));
+        pauseTransition.setOnFinished(event -> {
+            setButtonBackgrounds();
+            initializeButtonEvents();
+        });
+        pauseTransition.play();
+    }
+    //Reveals the images briefly
+    private void showRandomImages() {
+        for (Button button : getAllButtons()) {
+            String assignedImagePath = buttonImages.get(button);
+            setButtonBackground(button, assignedImagePath);
+        }
+    }
+    //Back image of the tiles
+    private void setButtonBackground(Button button, String imagePath) {
+        Image image = new Image(imagePath);
+        ImageView imageView = new ImageView(image);
+        imageView.setFitHeight(40.0);
+        imageView.setFitWidth(40.0);
+        button.setGraphic(imageView);
+    }
+    
+    private void setButtonBackgrounds() {
+        for (Button button : getAllButtons()) {
+            setButtonBackground(button, imagePaths[0]);
+        }
+    }
+    //Image Randomizer
+    private void assignRandomImage() {
+        List<String> secondaryImages = Arrays.asList(imagePaths).subList(1, 7); // (1, n + 1)   n = Number of the last image
+        List<Button> buttons = getAllButtons();
+        Collections.shuffle(buttons);
+        for (int i = 0; i < buttons.size(); i++) {
+            Button button = buttons.get(i);
+            String secondaryImagePath = secondaryImages.get(i % secondaryImages.size());
+            buttonImages.put(button, secondaryImagePath);
+        }
+    }
+
+    private List<Button> getAllButtons() {
+        return Arrays.asList(btn0, btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btn10, btn11);
+    }
+
+    private void initializeButtonEvents() {
+        for (Button button : getAllButtons()) {
+            button.setOnAction(this::handleButtonClick);
+            clickCount.put(button, 0); // Initialize click count to 0
+        }
+    }
+
+    @FXML // Tiles Logic
+    private void handleButtonClick(ActionEvent event) {
+        Parent root = ((Node) event.getSource()).getScene().getRoot();
+        Stage currentStage = (Stage) root.getScene().getWindow();
+
+        Button button = (Button) event.getSource();
+        String secondaryImagePath = buttonImages.get(button);
+        setButtonBackground(button, secondaryImagePath);
+
+        int currentCount = clickCount.get(button);
+        clickCount.put(button, currentCount + 1);
+
+        clickQueue.offer(button);
+
+        if (clickQueue.size() == 2) {
+            Button firstButton = clickQueue.poll();
+            Button secondButton = clickQueue.poll();
+
+            if (firstButton == secondButton) {
+                // Same button selected, do nothing
+                return;
+            }
+
+            if (buttonImages.get(firstButton).equals(buttonImages.get(secondButton))) {
+                // Matched images, disable buttons
+                disableButtons(firstButton, secondButton);
+            } else {
+                // Not a match, reset buttons after a delay
+                resetButtons(firstButton, secondButton);
+            }
+        }
+
+        int totalClicks = clickCount.values().stream().mapToInt(Integer::intValue).sum();
+        clickCounter.setText(String.valueOf(totalClicks));
+
+        if (areAllButtonsDisabled()) {
+            openPostGameScreen(currentStage);
+        }
+    }
+    
+    //If buttons matched
+    private void disableButtons(Button button1, Button button2) {
+        button1.setDisable(true);
+        button2.setDisable(true);
+        clickQueue.clear(); // Clear the clickQueue after disabling buttons
+    }
+    //If buttons didn't match
+    private void resetButtons(Button button1, Button button2) {
+        pauseTransition = new PauseTransition(Duration.seconds(0.5));
+        pauseTransition.setOnFinished(event -> {
+            setButtonBackground(button1, imagePaths[0]);
+            setButtonBackground(button2, imagePaths[0]);
+            button1.setDisable(false); // Enable the buttons after resetting
+            button2.setDisable(false);
+            clickQueue.remove(button1); // Remove button1 from the clickQueue
+            clickQueue.remove(button2); // Remove button2 from the clickQueue
+        });
+        pauseTransition.play();
+    }
+    
+    //Detects if all tiles are matched
+    private boolean areAllButtonsDisabled() {
+        for (Button button : getAllButtons()) {
+            if (!button.isDisabled()) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    public void openPostGameScreen(Stage currentStage) {
+        try {
+            // Load Post Game Screen
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("PostGameScreen.fxml"));
+            Parent root = fxmlLoader.load();
+
+            // Store Current FXML
+            postGameController = fxmlLoader.getController();
+            postGameController.setFXMLFile("gameboard.fxml");
+
+            Scene scene = new Scene(root);
+
+            // Set the new scene on the current stage
+            currentStage.setScene(scene);
+            currentStage.show();
+
+            // Access the PostGame controller after the window is shown
+            postGameController.setClickCounterValue(clickCounter.getText());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void clickRestart(ActionEvent event) {
+        try {
+            // Load the gameboard.fxml file
+            Parent root = FXMLLoader.load(getClass().getResource("gameboard.fxml"));
+            Scene scene = new Scene(root);
+
+            // Get the stage from the event source
+            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+
+            // Set the new scene on the stage
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void clickBack(ActionEvent event) {
+        try {
+            // Load the gameboard.fxml file
+            Parent root = FXMLLoader.load(getClass().getResource("LevelMenu.fxml"));
+            Scene scene = new Scene(root);
+
+            // Get the stage from the event source
+            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+
+            // Set the new scene on the stage
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void clickMainMenu(ActionEvent event) {
+        try {
+            // Load the gameboard.fxml file
+            Parent root = FXMLLoader.load(getClass().getResource("MainMenu.fxml"));
+            Scene scene = new Scene(root);
+
+            // Get the stage from the event source
+            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+
+            // Set the new scene on the stage
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

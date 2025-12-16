@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.PostGame">
+   <children>
+      <ImageView fx:id="bg" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/bg1.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="youWin" fitHeight="150.0" fitWidth="300.0" layoutX="490.0" layoutY="213.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/youWin.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="yourScore" fitHeight="150.0" fitWidth="200.0" layoutX="473.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/yourscore.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="previousScore" fitHeight="150.0" fitWidth="200.0" layoutX="467.0" layoutY="336.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/previousScore.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="clickCounter" layoutX="729.0" layoutY="290.0" text="0" textFill="WHITE">
+         <font>
+            <Font name="Endless Boss Battle Regular" size="36.0" />
+         </font>
+      </Label>
+      <HBox layoutX="286.0" layoutY="421.0" prefHeight="100.0" prefWidth="200.0" spacing="60.0">
+         <children>
+            <Button fx:id="btnPlayAgain" mnemonicParsing="false" onAction="#handlePlayAgain" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/playAgain.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnChangeLevel" mnemonicParsing="false" onAction="#handleChangeLevel" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/changeLevel.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnMainMenu" mnemonicParsing="false" onAction="#handleMainMenu" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/mainMenu.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

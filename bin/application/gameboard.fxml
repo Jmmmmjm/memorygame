@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="/application/application.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.controller">
+    <children>
+      <ImageView fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/bg1.png" />
+         </image>
+      </ImageView>
+        <VBox layoutX="480.0" layoutY="240.0" prefHeight="240.0" prefWidth="320.0">
+            <children>
+                <HBox prefHeight="80.0" prefWidth="283.0">
+                    <children>
+                        <Button fx:id="btn0" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn1" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn2" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn3" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                    </children>
+                    <opaqueInsets>
+                        <Insets />
+                    </opaqueInsets>
+                </HBox>
+                <HBox prefHeight="80.0" prefWidth="200.0">
+                    <children>
+                        <Button fx:id="btn4" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn5" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn6" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn7" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                    </children>
+                </HBox>
+                <HBox prefHeight="80.0" prefWidth="200.0">
+                    <children>
+                        <Button fx:id="btn8" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn9" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn10" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                        <Button fx:id="btn11" contentDisplay="BOTTOM" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="80.0" prefWidth="80.0" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="32.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/clickCounter.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="150.0" fitWidth="160.0" layoutX="32.0" layoutY="84.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/highScore.png" />
+         </image>
+      </ImageView>
+      <Text fill="#a5669f" layoutX="205.0" layoutY="103.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0">
+         <font>
+            <Font name="Endless Boss Battle Regular" size="24.0" />
+         </font>
+      </Text>
+      <Label fx:id="clickCounter" layoutX="252.0" layoutY="37.0" text="0" textFill="WHITE">
+         <font>
+            <Font name="Endless Boss Battle Regular" size="24.0" />
+         </font>
+      </Label>
+      <HBox layoutX="396.0" layoutY="663.0" prefHeight="100.0" prefWidth="200.0" spacing="40.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#clickRestart" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/restart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#clickBack" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#clickMainMenu" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/mainMenu2.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+      <ImageView fitHeight="150.0" fitWidth="150.0" layoutX="565.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/4x3ingame.png" />
+         </image></ImageView>
+    </children>
+</AnchorPane>
